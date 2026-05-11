@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and statistics",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "streak": { "type": "integer" },
+        "lastActive": { "type": "string", "format": "date-time" },
+        "favoriteCount": { "type": "integer" },
+        "historyCount": { "type": "integer" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Favorite": {
+      "title": "Favorite Word",
+      "description": "A word saved by the user",
+      "type": "object",
+      "properties": {
+        "word": { "type": "string" },
+        "definition": { "type": "string" },
+        "language": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["word", "timestamp"]
+    },
+    "History": {
+      "title": "Search History",
+      "description": "A word searched by the user",
+      "type": "object",
+      "properties": {
+        "word": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["word", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Main user documents"
+    },
+    "/users/{userId}/favorites/{favoriteId}": {
+      "schema": "Favorite",
+      "description": "User's favorite words"
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": "History",
+      "description": "User's search history"
+    }
+  }
+}
